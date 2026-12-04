@@ -6,7 +6,7 @@ import Testing
 @testable import INCITS_4_1986
 
 private func isAllASCII(_ bytes: [Byte]) -> Bool {
-    bytes.allSatisfy { (try? ASCII.Code($0)) != nil }
+    bytes.allSatisfy { ASCII.Validation.isASCII($0.underlying) }
 }
 
 enum `Swift EdgeCases Tests` {}

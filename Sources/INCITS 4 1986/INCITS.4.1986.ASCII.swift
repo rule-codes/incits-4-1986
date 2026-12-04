@@ -110,11 +110,17 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
 
     public typealias LineRange = Range<Source.Index>
 
+    @available(*, deprecated, message: "rewrite: lineRanges(estimatedLineCount: Cardinal(UInt($0)))")
     @inlinable
-    public func lineRanges(estimatedLineCount: Int? = nil) -> [LineRange] {
+    public func lineRanges(estimatedLineCount: Int?) -> [LineRange] {
+        lineRanges(estimatedLineCount: estimatedLineCount.map { Cardinal(UInt(Swift.max($0, 0))) })
+    }
+
+    @inlinable
+    public func lineRanges(estimatedLineCount: Cardinal? = nil) -> [LineRange] {
         var ranges: [LineRange] = []
         if let estimate = estimatedLineCount {
-            ranges.reserveCapacity(estimate)
+            ranges.reserveCapacity(Int(bitPattern: estimate))
         }
 
         var lineStart = source.startIndex
