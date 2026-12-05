@@ -5,9 +5,7 @@ import Testing
 
 @testable import INCITS_4_1986
 
-@Suite
-struct `Case conversion maps ASCII letters to the requested case` {
-}
+enum `Case conversion maps ASCII letters to the requested case` {}
 
 extension `Case conversion maps ASCII letters to the requested case` {
     @Suite

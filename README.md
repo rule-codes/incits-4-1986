@@ -11,5 +11,5 @@ Use this package when you want US-ASCII operations, named after INCITS 4-1986, o
 - `INCITS.`4`.`1986`.ASCII.containsMixedLineEndings` treats CRLF, a lone CR and a lone LF as three different styles, and is true when more than one of them occurs.
 - `INCITS.`4`.`1986`.ASCII.lineRanges(estimatedLineCount:)` ends a line at CRLF, a lone CR or a lone LF, and leaves the line ending out of the range. A line ending at the very end does not start an empty last line, and empty input has no lines.
 - `INCITS.`4`.`1986`.ASCII.elementsEqualCaseInsensitive(_:)` and `INCITS.`4`.`1986`.ASCII.hasPrefix(caseInsensitive:)` fold only ASCII letters.
-- `Set<Character>.ASCII.whitespaces` holds SPACE, HT, LF and CR, and also the CRLF pair, because Swift treats CRLF as a single `Character`. VT, FF and non-ASCII spaces are not whitespace.
+- `Set<Character>.ascii.whitespaces` (`INCITS.`4`.`1986`.Characters.whitespaces`) holds SPACE, HT, LF and CR, and also the CRLF pair, because Swift treats CRLF as a single `Character`. VT, FF and non-ASCII spaces are not whitespace.
 - Converting text to `ASCII.Code` values fails with nil if any character is outside ASCII. The `unchecked` conversions do not check.

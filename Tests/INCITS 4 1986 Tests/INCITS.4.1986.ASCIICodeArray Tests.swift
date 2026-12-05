@@ -86,22 +86,22 @@ extension `INCITS.4.1986.ASCIICodeArray Tests`.`Character sets provide INCITS wh
         }
 
         @Test func `IsWhitespace recognizes the CRLF grapheme cluster as a single whitespace unit`() {
-            #expect(Set<Character>.ASCII.isWhitespace("\r\n"))
+            #expect(Set<Character>.ascii.isWhitespace("\r\n"))
         }
 
         @Test func `IsWhitespace recognizes individual ASCII whitespace characters`() {
-            #expect(Set<Character>.ASCII.isWhitespace(" "))
-            #expect(Set<Character>.ASCII.isWhitespace("\t"))
+            #expect(Set<Character>.ascii.isWhitespace(" "))
+            #expect(Set<Character>.ascii.isWhitespace("\t"))
         }
 
         @Test func `IsWhitespace rejects a non-whitespace character`() {
-            #expect(!Set<Character>.ASCII.isWhitespace("a"))
+            #expect(!Set<Character>.ascii.isWhitespace("a"))
         }
     }
 
     @Suite struct `ASCII collection adapters handles empty inputs and boundary values` {
         @Test func `IsWhitespace rejects a non-ASCII character even if it is Unicode whitespace`() {
-            #expect(!Set<Character>.ASCII.isWhitespace("\u{00A0}"))
+            #expect(!Set<Character>.ascii.isWhitespace("\u{00A0}"))
         }
     }
 
