@@ -18,17 +18,17 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
     struct `Decimal digit values decode zero through nine` {
         @Test
         func `Digit decoding parses digit '0' as 0`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`0`).digitValue == 0)
+            #expect(ASCII.Decimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`0`)) == 0)
         }
 
         @Test
         func `Digit decoding parses digit '1' as 1`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`1`).digitValue == 1)
+            #expect(ASCII.Decimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`1`)) == 1)
         }
 
         @Test
         func `Digit decoding parses digit '9' as 9`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`9`).digitValue == 9)
+            #expect(ASCII.Decimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`9`)) == 9)
         }
 
         @Test
@@ -47,7 +47,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
             ]
 
             for (digitByte, expectedValue) in digits {
-                #expect(ASCII.Code(digitByte).digitValue == expectedValue)
+                #expect(ASCII.Decimal.value(ASCII.Code(digitByte)) == expectedValue)
             }
         }
 
@@ -59,7 +59,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
             UInt8(0x3A),
         ])
         func `Digit decoding returns nil for non-digit bytes`(byte: UInt8) {
-            #expect(ASCII.Code(byte).digitValue == nil)
+            #expect(ASCII.Decimal.value(ASCII.Code(byte)) == nil)
         }
     }
 
@@ -67,39 +67,39 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
     struct `Hexadecimal digit values decode zero through fifteen` {
         @Test
         func `Digit decoding parses hex digit '0' as 0`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`0`).hexValue == 0)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`0`)) == 0)
         }
 
         @Test
         func `Digit decoding parses hex digit '9' as 9`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`9`).hexValue == 9)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.`9`)) == 9)
         }
 
         @Test
         func `Digit decoding parses hex digit 'A' as 10`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.A).hexValue == 10)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.A)) == 10)
         }
 
         @Test
         func `Digit decoding parses hex digit 'F' as 15`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.F).hexValue == 15)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.F)) == 15)
         }
 
         @Test
         func `Digit decoding parses hex digit 'a' as 10`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.a).hexValue == 10)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.a)) == 10)
         }
 
         @Test
         func `Digit decoding parses hex digit 'f' as 15`() {
-            #expect(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.f).hexValue == 15)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(INCITS.`4`.`1986`.Character.Graphic.f)) == 15)
         }
 
         @Test
         func `Digit decoding parses all decimal digits 0-9`() {
             (UInt8(0)...UInt8(9)).forEach { i in
                 let digitByte = INCITS.`4`.`1986`.Character.Graphic.`0` + i
-                #expect(ASCII.Code(digitByte).hexValue == i)
+                #expect(ASCII.Hexadecimal.value(ASCII.Code(digitByte)) == i)
             }
         }
 
@@ -107,7 +107,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
         func `Digit decoding parses all uppercase hex letters A-F`() {
             (UInt8(0)...UInt8(5)).forEach { i in
                 let letterByte = INCITS.`4`.`1986`.Character.Graphic.A + i
-                #expect(ASCII.Code(letterByte).hexValue == 10 + i)
+                #expect(ASCII.Hexadecimal.value(ASCII.Code(letterByte)) == 10 + i)
             }
         }
 
@@ -115,7 +115,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
         func `Digit decoding parses all lowercase hex letters a-f`() {
             (UInt8(0)...UInt8(5)).forEach { i in
                 let letterByte = INCITS.`4`.`1986`.Character.Graphic.a + i
-                #expect(ASCII.Code(letterByte).hexValue == 10 + i)
+                #expect(ASCII.Hexadecimal.value(ASCII.Code(letterByte)) == 10 + i)
             }
         }
 
@@ -128,7 +128,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
             INCITS.`4`.`1986`.Character.Control.lf,
         ])
         func `Digit decoding returns nil for non-hex bytes`(byte: UInt8) {
-            #expect(ASCII.Code(byte).hexValue == nil)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(byte)) == nil)
         }
     }
 
@@ -138,7 +138,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
         func `Decimal digits preserve values zero through nine`() {
             (UInt8(0)...UInt8(9)).forEach { value in
                 let digitByte = INCITS.`4`.`1986`.Character.Graphic.`0` + value
-                let parsed = ASCII.Code(digitByte).digitValue
+                let parsed = ASCII.Decimal.value(ASCII.Code(digitByte))
                 #expect(parsed == value)
             }
         }
@@ -165,7 +165,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
             ]
 
             for (index, hexChar) in hexChars.enumerated() {
-                let parsed = ASCII.Code(hexChar).hexValue
+                let parsed = ASCII.Hexadecimal.value(ASCII.Code(hexChar))
                 #expect(parsed == UInt8(index))
             }
         }
@@ -192,7 +192,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
             ]
 
             for (index, hexChar) in hexChars.enumerated() {
-                let parsed = ASCII.Code(hexChar).hexValue
+                let parsed = ASCII.Hexadecimal.value(ASCII.Code(hexChar))
                 #expect(parsed == UInt8(index))
             }
         }
@@ -206,8 +206,8 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
                 let upperByte = INCITS.`4`.`1986`.Character.Graphic.A + i
                 let lowerByte = INCITS.`4`.`1986`.Character.Graphic.a + i
 
-                let upperValue = ASCII.Code(upperByte).hexValue
-                let lowerValue = ASCII.Code(lowerByte).hexValue
+                let upperValue = ASCII.Hexadecimal.value(ASCII.Code(upperByte))
+                let lowerValue = ASCII.Hexadecimal.value(ASCII.Code(lowerByte))
 
                 #expect(upperValue == lowerValue)
                 #expect(upperValue == 10 + i)

@@ -215,7 +215,7 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
 
     @inlinable
     public var containsHexDigit: Bool {
-        ASCII::ASCII.Classification.containsHexDigit(source)
+        ASCII::ASCII.Classification.hasHexDigit(source)
     }
 }
 
@@ -325,14 +325,14 @@ extension INCITS.`4`.`1986`.ASCII where Source: StringProtocol {
 
     @inlinable
     public var containsNonASCII: Bool {
-        ASCII::ASCII.Classification.containsNonASCII(
+        ASCII::ASCII.Classification.hasNonASCII(
             source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
         )
     }
 
     @inlinable
     public var containsHexDigit: Bool {
-        ASCII::ASCII.Classification.containsHexDigit(
+        ASCII::ASCII.Classification.hasHexDigit(
             source.utf8.lazy.map { (byte: UInt8) -> ASCII::ASCII.Code in .init(byte) }
         )
     }
