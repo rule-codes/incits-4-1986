@@ -410,13 +410,13 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
         @Test
         func `Case conversion cycles preserve every ASCII letter`() {
 
-            (ASCII::ASCII.Code.A.underlying...ASCII::ASCII.Code.Z.underlying).forEach { byte in
+            for byte in (ASCII::ASCII.Code.A.underlying...ASCII::ASCII.Code.Z.underlying) {
                 let lower = ASCII.Code(byte)(case: .lower)
                 let backToUpper = ASCII.Code(lower)(case: .upper)
                 #expect(backToUpper == byte, "Round-trip failed for 0x\(String(byte, radix: 16))")
             }
 
-            (ASCII::ASCII.Code.a.underlying...ASCII::ASCII.Code.z.underlying).forEach { byte in
+            for byte in (ASCII::ASCII.Code.a.underlying...ASCII::ASCII.Code.z.underlying) {
                 let upper = ASCII.Code(byte)(case: .upper)
                 let backToLower = ASCII.Code(upper)(case: .lower)
                 #expect(backToLower == byte, "Round-trip failed for 0x\(String(byte, radix: 16))")
@@ -464,7 +464,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
 
         @Test
         func `Validation rejects every nonASCII byte individually`() {
-            (UInt8(128)...UInt8(255)).forEach { value in
+            for value in (UInt8(128)...UInt8(255)) {
                 let byte = Byte(bitPattern: value)
                 #expect(!isAllASCII([byte]), "Byte 0x\(String(value, radix: 16)) should fail")
             }
@@ -473,7 +473,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
         @Test
         func `Validation rejects a nonASCII byte at every array position`() {
             let size = 100
-            (0..<size).forEach { position in
+            for position in (0..<size) {
                 var bytes: [Byte] = Array(repeating: ASCII::ASCII.Code.A.byte, count: size)
                 bytes[position] = Byte(0x80)
                 #expect(!isAllASCII(bytes), "Should detect non-ASCII at position \(position)")
@@ -482,7 +482,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
 
         @Test
         func `Validation checks every possible first byte`() {
-            (UInt8(0)...UInt8(255)).forEach { firstByte in
+            for firstByte in (UInt8(0)...UInt8(255)) {
                 let array: [Byte] = [Byte(bitPattern: firstByte), ASCII::ASCII.Code.A.byte, ASCII::ASCII.Code.B.byte]
                 let expected = firstByte <= 0x7F
                 #expect(
@@ -494,7 +494,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
 
         @Test
         func `Validation checks every possible last byte`() {
-            (UInt8(0)...UInt8(255)).forEach { lastByte in
+            for lastByte in (UInt8(0)...UInt8(255)) {
                 let array: [Byte] = [ASCII::ASCII.Code.A.byte, ASCII::ASCII.Code.B.byte, Byte(bitPattern: lastByte)]
                 let expected = lastByte <= 0x7F
                 #expect(
@@ -510,7 +510,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
         @Test
         func `Every ASCII character survives conversion to a string and back`() {
 
-            (UInt8(0)...UInt8(127)).forEach { value in
+            for value in (UInt8(0)...UInt8(127)) {
                 let byte = Byte(bitPattern: value)
                 if let str = String(ascii: [byte]) {
                     if let backToCodes = [ASCII.Code](ascii: str) {
@@ -525,7 +525,7 @@ extension `Swift BrutalEdgeCases Tests`.`ASCII operations preserve invariants ac
 
         @Test
         func `String conversion fails for non-ASCII`() {
-            (UInt8(128)...UInt8(255)).forEach { value in
+            for value in (UInt8(128)...UInt8(255)) {
                 let byte = Byte(bitPattern: value)
                 #expect(
                     String(ascii: [byte]) == nil,

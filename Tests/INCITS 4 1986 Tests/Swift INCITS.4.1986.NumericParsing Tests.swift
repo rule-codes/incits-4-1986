@@ -97,7 +97,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
 
         @Test
         func `Digit decoding parses all decimal digits 0-9`() {
-            (UInt8(0)...UInt8(9)).forEach { i in
+            for i in (UInt8(0)...UInt8(9)) {
                 let digitByte = INCITS.`4`.`1986`.Character.Graphic.`0` + i
                 #expect(ASCII.Hexadecimal.value(ASCII.Code(digitByte)) == i)
             }
@@ -105,7 +105,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
 
         @Test
         func `Digit decoding parses all uppercase hex letters A-F`() {
-            (UInt8(0)...UInt8(5)).forEach { i in
+            for i in (UInt8(0)...UInt8(5)) {
                 let letterByte = INCITS.`4`.`1986`.Character.Graphic.A + i
                 #expect(ASCII.Hexadecimal.value(ASCII.Code(letterByte)) == 10 + i)
             }
@@ -113,7 +113,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
 
         @Test
         func `Digit decoding parses all lowercase hex letters a-f`() {
-            (UInt8(0)...UInt8(5)).forEach { i in
+            for i in (UInt8(0)...UInt8(5)) {
                 let letterByte = INCITS.`4`.`1986`.Character.Graphic.a + i
                 #expect(ASCII.Hexadecimal.value(ASCII.Code(letterByte)) == 10 + i)
             }
@@ -136,7 +136,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
     struct `Digit conversion preserves every representable digit value` {
         @Test
         func `Decimal digits preserve values zero through nine`() {
-            (UInt8(0)...UInt8(9)).forEach { value in
+            for value in (UInt8(0)...UInt8(9)) {
                 let digitByte = INCITS.`4`.`1986`.Character.Graphic.`0` + value
                 let parsed = ASCII.Decimal.value(ASCII.Code(digitByte))
                 #expect(parsed == value)
@@ -202,7 +202,7 @@ extension `Swift INCITS.4.1986.NumericParsing Tests`.`ASCII digit values decode 
     struct `Hexadecimal letter cases decode to the same values` {
         @Test
         func `Uppercase and lowercase hex letters parse to same value`() {
-            (UInt8(0)...UInt8(5)).forEach { i in
+            for i in (UInt8(0)...UInt8(5)) {
                 let upperByte = INCITS.`4`.`1986`.Character.Graphic.A + i
                 let lowerByte = INCITS.`4`.`1986`.Character.Graphic.a + i
 

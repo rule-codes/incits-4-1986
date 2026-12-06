@@ -69,7 +69,7 @@ extension `Swift INCITS.4.1986.Validation Tests`.`ASCII validation rejects every
 
         @Test
         func `Any non-ASCII byte fails validation`() {
-            (UInt8(128)...UInt8(255)).forEach { value in
+            for value in (UInt8(128)...UInt8(255)) {
                 let mixed: [Byte] = [Byte(0x41), Byte(bitPattern: value), Byte(0x42)]
                 #expect(throws: ASCII.Code.Error.self) {
                     let _: [ASCII.Code] = try mixed.map { try ASCII.Code($0) }

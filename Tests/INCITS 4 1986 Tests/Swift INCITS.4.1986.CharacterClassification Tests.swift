@@ -230,7 +230,7 @@ extension `Swift INCITS.4.1986.CharacterClassification Tests`.`INCITS classifies
     struct `Character classifications obey their logical relationships` {
         @Test
         func `Control and printable are mutually exclusive`() {
-            (UInt8(0)...UInt8(127)).forEach { byte in
+            for byte in (UInt8(0)...UInt8(127)) {
                 let isControl = INCITS.`4`.`1986`.Classification.isControl(byte)
                 let isPrintable = INCITS.`4`.`1986`.Classification.isPrintable(byte)
                 #expect(
@@ -242,7 +242,7 @@ extension `Swift INCITS.4.1986.CharacterClassification Tests`.`INCITS classifies
 
         @Test
         func `Every ASCII byte is either control or printable`() {
-            (UInt8(0)...UInt8(127)).forEach { byte in
+            for byte in (UInt8(0)...UInt8(127)) {
                 let isControl = INCITS.`4`.`1986`.Classification.isControl(byte)
                 let isPrintable = INCITS.`4`.`1986`.Classification.isPrintable(byte)
                 #expect(
@@ -254,7 +254,7 @@ extension `Swift INCITS.4.1986.CharacterClassification Tests`.`INCITS classifies
 
         @Test
         func `Uppercase and lowercase are mutually exclusive`() {
-            (UInt8(0)...UInt8(127)).forEach { byte in
+            for byte in (UInt8(0)...UInt8(127)) {
                 let isUpper = INCITS.`4`.`1986`.Classification.isUppercase(byte)
                 let isLower = INCITS.`4`.`1986`.Classification.isLowercase(byte)
                 #expect(
@@ -266,7 +266,7 @@ extension `Swift INCITS.4.1986.CharacterClassification Tests`.`INCITS classifies
 
         @Test
         func `Letter implies alphanumeric`() {
-            (UInt8(0)...UInt8(127)).forEach { byte in
+            for byte in (UInt8(0)...UInt8(127)) {
                 if INCITS.`4`.`1986`.Classification.isLetter(byte) {
                     #expect(INCITS.`4`.`1986`.Classification.isAlphanumeric(byte))
                 }
@@ -275,7 +275,7 @@ extension `Swift INCITS.4.1986.CharacterClassification Tests`.`INCITS classifies
 
         @Test
         func `Digit implies alphanumeric`() {
-            (UInt8(0)...UInt8(127)).forEach { byte in
+            for byte in (UInt8(0)...UInt8(127)) {
                 if INCITS.`4`.`1986`.Classification.isDigit(byte) {
                     #expect(INCITS.`4`.`1986`.Classification.isAlphanumeric(byte))
                 }

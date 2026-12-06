@@ -211,7 +211,7 @@ extension `Swift EdgeCases Tests`.`ASCII operations respect character boundaries
 
         @Test
         func `Every byte above the ASCII range is rejected`() {
-            (UInt8(0x80)...UInt8(0xFF)).forEach { value in
+            for value in (UInt8(0x80)...UInt8(0xFF)) {
                 #expect(
                     !isAllASCII([Byte(bitPattern: value)]),
                     "Byte 0x\(String(value, radix: 16)) should be invalid"
@@ -263,7 +263,7 @@ extension `Swift EdgeCases Tests`.`ASCII operations respect character boundaries
         @Test
         func `All ASCII characters roundtrip`() {
 
-            (ASCII::ASCII.Code.nul.underlying...ASCII::ASCII.Code.del.underlying).forEach { byte in
+            for byte in (ASCII::ASCII.Code.nul.underlying...ASCII::ASCII.Code.del.underlying) {
                 let scalar = UnicodeScalar(byte)
                 let char = Character(scalar)
                 if let converted = char.asciiValue {
