@@ -1,6 +1,6 @@
 # incits-4-1986
 
-Use this package when you want US-ASCII operations, named after INCITS 4-1986, on Swift strings, substrings and arrays of `ASCII.Code`: checking that text is ASCII, classifying it, changing the case of its letters, detecting its line endings and splitting it into lines. Start from `INCITS.`4`.`1986`.ASCII`, which you reach through the `ascii` member of a string, a substring or a collection of `ASCII.Code`. If you work with single bytes, or need number parsing or line ending normalization on its own, use swift-ascii, which this package builds on.
+Use this package when you want US-ASCII operations, named after INCITS 4-1986, on Swift strings, substrings and arrays of `ASCII.Code`: checking that text is ASCII, classifying it, changing the case of its letters, detecting its line endings and splitting it into lines. Start from `INCITS.`4`.`1986`.ASCII`, which you reach through the `ascii` member of a string, a substring or a collection of `ASCII.Code`. If you work with single bytes, or need number parsing or line ending normalization on its own, use ascii, which this package builds on.
 
 ## Laws
 
