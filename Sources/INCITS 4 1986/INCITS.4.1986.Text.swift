@@ -1,4 +1,4 @@
 extension INCITS.`4`.`1986` {
 
-    public enum Text {}
+    @frozen public enum Text {}
 }

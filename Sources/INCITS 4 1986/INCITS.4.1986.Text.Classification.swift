@@ -2,7 +2,7 @@ import Standard_Library_Extensions
 
 extension INCITS.`4`.`1986`.Text {
 
-    public enum Classification {}
+    @frozen public enum Classification {}
 }
 
 extension INCITS.`4`.`1986`.Text.Classification {

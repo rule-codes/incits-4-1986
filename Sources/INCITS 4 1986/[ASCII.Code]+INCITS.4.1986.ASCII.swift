@@ -7,7 +7,7 @@ extension [ASCII::ASCII.Code] {
         ASCII.self
     }
 
-    public enum ASCII {}
+    @frozen public enum ASCII {}
 }
 
 extension [ASCII::ASCII.Code] {

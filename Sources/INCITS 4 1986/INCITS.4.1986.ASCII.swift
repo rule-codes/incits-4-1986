@@ -3,7 +3,7 @@ import Standard_Library_Extensions
 
 extension INCITS.`4`.`1986` {
 
-    public struct ASCII<Source> {
+    @frozen public struct ASCII<Source> {
 
         public let source: Source
 
