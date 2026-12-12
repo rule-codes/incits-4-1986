@@ -119,10 +119,28 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
     @inlinable
     public func lineRanges(estimatedLineCount: Cardinal? = nil) -> [LineRange] {
         var ranges: [LineRange] = []
-        if let estimate = estimatedLineCount {
-            ranges.reserveCapacity(Int(bitPattern: estimate))
-        }
+        ranges.reserveCapacity(estimatedLineCount.map { Int(bitPattern: $0) } ?? lineCount)
+        forEachLine { ranges.append($0) }
+        return ranges
+    }
 
+    @inlinable
+    public func lines() -> [[ASCII::ASCII.Code]] {
+        var lines: [[ASCII::ASCII.Code]] = []
+        lines.reserveCapacity(lineCount)
+        forEachLine { lines.append(Array(source[$0])) }
+        return lines
+    }
+
+    @inlinable
+    var lineCount: Int {
+        var count = 0
+        forEachLine { _ in count += 1 }
+        return count
+    }
+
+    @inlinable
+    func forEachLine(_ body: (LineRange) -> Void) {
         var lineStart = source.startIndex
         var index = source.startIndex
 
@@ -131,7 +149,7 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
 
             if code == .cr {
 
-                ranges.append(lineStart..<index)
+                body(lineStart..<index)
 
                 let next = source.index(after: index)
                 index =
@@ -145,7 +163,7 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
                 lineStart = index
             } else if code == .lf {
 
-                ranges.append(lineStart..<index)
+                body(lineStart..<index)
                 index = source.index(after: index)
                 lineStart = index
             } else {
@@ -154,15 +172,8 @@ where Source: Swift::Collection, Source.Element == ASCII::ASCII.Code {
         }
 
         if lineStart < source.endIndex {
-            ranges.append(lineStart..<source.endIndex)
+            body(lineStart..<source.endIndex)
         }
-
-        return ranges
-    }
-
-    @inlinable
-    public func lines() -> [[ASCII::ASCII.Code]] {
-        lineRanges().map { Array(source[$0]) }
     }
 }
 
