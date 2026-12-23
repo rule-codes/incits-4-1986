@@ -18,39 +18,19 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/incits", branch: "main"),
-        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-        .package(
-            url: "https://github.com/rule-codes/ascii",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/standard-library-extensions",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/incits-4", branch: "main")
     ],
     targets: [
         .target(
             name: "INCITS 4 1986",
             dependencies: [
-                .product(name: "INCITS", package: "incits"),
-                .product(
-                    name: "ASCII",
-                    package: "ascii"
-                ),
-                .product(
-                    name: "Standard Library Extensions",
-                    package: "standard-library-extensions"
-                ),
+                .product(name: "INCITS 4", package: "incits-4")
             ]
         ),
         .testTarget(
             name: "INCITS 4 1986 Tests",
             dependencies: [
-                .target(name: "INCITS 4 1986"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+                .target(name: "INCITS 4 1986")
             ]
         ),
     ],

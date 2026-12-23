@@ -1,17 +1,5 @@
-public import INCITS
+public import INCITS_4
 
 extension INCITS {
-    @frozen public enum `4-1986` {}
-}
-
-extension INCITS.`4-1986` {
-
-    public typealias Case = ASCII::ASCII.Case
-}
-
-extension INCITS.`4-1986` {
-
-    public static var whitespaces: Set<ASCII::ASCII.Code> {
-        ASCII::ASCII.whitespaces
-    }
+    public typealias `4-1986` = `4`
 }
